@@ -43,9 +43,21 @@ h1 { margin: 0 0 2px; font-size: 2.25rem; line-height: 1.15; letter-spacing: -.0
 .task-checkbox { width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #255dd5; cursor: pointer; }
 .task-title { overflow-wrap: anywhere; padding-top: 1px; }
 .task-item.is-done .task-title { color: #7d8799; text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.delete-button { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #78869a; }
-.delete-button svg { width: 20px; height: 20px; pointer-events: none; }
+.task-actions { display: flex; flex: 0 0 auto; gap: 2px; }
+.icon-button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #63718a; }
+.icon-button svg { width: 20px; height: 20px; pointer-events: none; }
+.edit-button:hover { color: #194cba; background: #edf3ff; }
 .delete-button:hover { color: #bd3444; background: #fff0f1; }
+.edit-form { min-width: 0; width: 100%; }
+.edit-input { width: 100%; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #91b4ff; border-radius: 8px; background: #fff; color: #18223a; }
+.edit-input[aria-invalid="true"] { border-color: #c33b45; }
+.edit-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.edit-controls button { min-height: 40px; padding: 7px 14px; border: 1px solid #d5deed; border-radius: 8px; background: #fff; color: #40516e; }
+.edit-controls button[type="submit"] { border-color: #255dd5; background: #255dd5; color: #fff; }
+.edit-controls button[type="submit"]:hover { background: #194ab5; }
+.undo-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin: 0 28px 22px; padding: 12px 15px; border-radius: 10px; background: #edf3ff; color: #284d91; font-size: .875rem; }
+.undo-bar[hidden] { display: none; }
+.undo-bar button { min-height: 36px; border: 0; padding: 4px 0; background: transparent; color: #194cba; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .empty-state { text-align: center; padding: 30px 24px 54px; }
 .empty-state[hidden] { display: none; }
 .empty-state > svg { width: 94px; height: 94px; margin-bottom: 10px; }
@@ -69,6 +81,8 @@ h1 { margin: 0 0 2px; font-size: 2.25rem; line-height: 1.15; letter-spacing: -.0
   .task-list { padding: 0 18px 16px; }
   .task-item { gap: 7px; padding: 17px 0; }
   .task-label { gap: 10px; }
+  .icon-button { width: 44px; height: 44px; }
+  .undo-bar { margin: 0 18px 20px; }
   .storage-notice { margin: 0 18px 20px; }
   .storage-hint { align-items: flex-start; font-size: .875rem; }
 }
