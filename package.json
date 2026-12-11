@@ -1,0 +1,9 @@
+{
+  "name": "annet-studio-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "To-Do List: тестовое задание Annet Studio",
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" }
+}

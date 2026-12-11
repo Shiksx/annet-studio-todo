@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Простой список задач с сохранением в браузере.">
+  <title>Дела — список задач</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="m8 16 5 5L24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><h1>Дела</h1><p>Планируйте день и отмечайте сделанное.</p></div>
+    </header>
+
+    <section class="task-card" aria-label="Список задач">
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input">Новая задача</label>
+        <div class="input-row">
+          <input id="task-input" name="task" type="text" maxlength="240" autocomplete="off" placeholder="Что нужно сделать?" aria-describedby="input-error" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Добавить</button>
+        </div>
+        <p id="input-error" class="input-error" role="alert"></p>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="active" aria-pressed="false">В работе</button>
+          <button type="button" data-filter="done" aria-pressed="false">Готово</button>
+        </div>
+        <p id="task-count" class="task-count"></p>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Задачи"></ul>
+      <div id="empty-state" class="empty-state">
+        <svg aria-hidden="true" viewBox="0 0 96 96" fill="none"><rect x="19" y="13" width="58" height="70" rx="12" fill="#edf3ff" stroke="#c6d7fb" stroke-width="2"/><path d="m31 35 4 4 7-8M49 35h15M31 53h11M49 53h15M31 67h11M49 67h10" stroke="#426fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 id="empty-title">Здесь появятся ваши задачи</h2>
+        <p id="empty-description">Добавьте первую задачу выше.</p>
+      </div>
+      <p id="storage-notice" class="storage-notice" role="status" hidden></p>
+    </section>
+
+    <p class="storage-hint"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V5a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5"/></svg>Задачи сохраняются только в этом браузере.</p>
+    <p id="action-status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
